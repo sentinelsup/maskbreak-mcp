@@ -21,7 +21,7 @@
       "environmentVariables": [
         {
           "name": "MASKBREAK_API_KEY",
-          "description": "Maskbreak API key for your plan's lookup allowance (100,000 a month on the Free plan). Without it, lookups use the rate-limited keyless endpoint. The older SENTINEL_API_KEY name is still read.",
+          "description": "Maskbreak API key for your plan's lookup allowance. Without it, lookups use the rate-limited keyless endpoint. The older SENTINEL_API_KEY name is still read.",
           "isRequired": false,
           "isSecret": true
         },

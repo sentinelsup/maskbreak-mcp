@@ -1,6 +1,12 @@
-# Maskbreak MCP Server
+# Maskbreak MCP server
 
-Look up limited public IP intelligence — cloud-hosting ranges and Tor exit nodes — from Claude, Cursor, or another MCP client. Powered by the [Maskbreak](https://maskbreak.com) fraud detection API. Requires Node.js 18+ for the local server.
+Ask your MCP client whether an IP address appears in public Tor or cloud-hosting feeds, or check whether the Maskbreak API is responding.
+
+**Local** · Node.js 18+ over stdio
+
+**Hosted** · Streamable HTTP at `https://maskbreak.com/mcp`
+
+[Connect a client](#setup) · [See an example response](#example) · [npm package](https://www.npmjs.com/package/@sentinelsup/mcp)
 
 ## Tools
 
@@ -11,7 +17,7 @@ Look up limited public IP intelligence — cloud-hosting ranges and Tor exit nod
 
 ## Setup
 
-Grab a free API key at [maskbreak.com/signup](https://maskbreak.com/signup) (the Free plan includes 100,000 IP lookups a month, no card; paid plans from €29 a month raise it). Keyless mode uses the free web-tool endpoint, limited to 12 lookups/minute and 80/day per caller IP. Additional endpoint and abuse-protection limits can apply.
+Grab a free API key at [maskbreak.com/signup](https://maskbreak.com/signup) (the Free plan includes 300,000 IP lookups a month, no card; paid plans from €29 a month raise it). Keyless mode uses the free web-tool endpoint, limited to 12 lookups/minute and 80/day per caller IP. Additional endpoint and abuse-protection limits can apply.
 
 Neither mode performs a browser visit. VPN/proxy and device evidence require a browser-SDK-backed `/v1/evaluate` request outside these tools; service names are available only when known. Unknown IPs, false signals and `allow` verdicts are not proof of safety.
 
@@ -66,7 +72,7 @@ Illustrative unknown-IP response, not a live lookup:
 
 | Variable | Required | Default | Purpose |
 |----------|----------|---------|---------|
-| `MASKBREAK_API_KEY` | recommended | — | API key from your [dashboard](https://maskbreak.com/dashboard); unlocks your plan's lookup allowance (100,000 a month on the Free plan). Since v0.1.5; the older `SENTINEL_API_KEY` name is still read |
+| `MASKBREAK_API_KEY` | recommended | — | API key from your [dashboard](https://maskbreak.com/dashboard); unlocks your plan's lookup allowance (300,000 a month on the Free plan). Since v0.1.5; the older `SENTINEL_API_KEY` name is still read |
 | `SENTINEL_BASE_URL` | no | `https://maskbreak.com` | Override for testing |
 
 ## Failures and local checks

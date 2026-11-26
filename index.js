@@ -3,7 +3,7 @@
 // Claude Desktop, Cursor, ...). One stdio server, two tools.
 //
 // With MASKBREAK_API_KEY set (the older SENTINEL_API_KEY still works), lookups
-// go through the authenticated API (GET /v1/lookup/{ip}; 100,000 lookups a month
+// go through the authenticated API (GET /v1/lookup/{ip}; 300,000 lookups a month
 // on the Free plan). Without a key they fall back to the free web-tool endpoint,
 // which is fine for trying it out but rate-limited to a handful of lookups
 // per minute.
@@ -52,7 +52,7 @@ async function requestJson(path, init = {}, keylessLookup = false) {
     }
     if (!res.ok) {
       const hint = keylessLookup && res.status === 429
-        ? ' (keyless mode is tightly rate-limited — set MASKBREAK_API_KEY for 100,000 lookups a month on the Free plan; free key at https://maskbreak.com/signup)'
+        ? ' (keyless mode is tightly rate-limited — set MASKBREAK_API_KEY for 300,000 lookups a month on the Free plan; free key at https://maskbreak.com/signup)'
         : '';
       throw new Error(`${data?.error || `HTTP ${res.status}`}${hint}`);
     }
