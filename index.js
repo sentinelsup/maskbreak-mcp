@@ -25,7 +25,7 @@ const BASE = (process.env.SENTINEL_BASE_URL || 'https://maskbreak.com').replace(
 // and a key with a space or control character inside is not sent at all:
 // fetch would refuse it with an error quoting the whole header, and that
 // text reached the model as the tool's answer (0.1.8).
-const RAW_KEY = (process.env.MASKBREAK_API_KEY || process.env.SENTINEL_API_KEY || '').trim();
+const RAW_KEY = (process.env.MASKBREAK_API_KEY || process.env.SENTINEL_KEY || process.env.SENTINEL_API_KEY || '').trim();
 const KEY_BROKEN = /[\s\u0000-\u001f\u007f]/.test(RAW_KEY);
 const API_KEY = KEY_BROKEN ? '' : RAW_KEY;
 const scrub = (message) => {
@@ -40,7 +40,7 @@ async function requestJson(path, init = {}, keylessLookup = false) {
   try {
     const res = await fetch(`${BASE}${path}`, {
       ...init,
-      headers: { 'Accept': 'application/json', ...init.headers },
+      headers: { 'Accept': 'application/json', 'User-Agent': `maskbreak-mcp/${VERSION}`, ...init.headers },
       signal: controller.signal
     });
     let data;
@@ -90,11 +90,13 @@ const server = new McpServer({ name: 'maskbreak', version: VERSION });
 
 server.tool(
   'lookup_ip',
-  'Look up limited public IP intelligence: cloud-hosting ranges and Tor exit nodes. Returns known, an allow/review/block verdict, a 0-100 risk score, and nullable signals/network metadata. Unknown or false signals do not establish safety. VPN/proxy and device evidence require a browser-SDK-backed visit via /v1/evaluate, which this tool does not perform.',
+  'Look up limited public IP intelligence: cloud-hosting ranges and Tor exit nodes. Returns known, an allow/review/block verdict, a 0-100 risk score, and nullable signals/network metadata. Unknown or false signals do not establish safety. VPN/proxy and named antidetect browser detection (device.antidetect_product) require a browser-SDK-backed visit via /v1/evaluate, which this tool does not perform.',
   { ip: z.string().describe('Public IPv4 or IPv6 address to check, e.g. "185.220.101.34"') },
   async ({ ip }) => {
     try {
-      return text(await lookupIp(ip.trim()));
+      const cleaned = typeof ip === 'string' ? ip.trim() : '';
+      if (!cleaned) throw new Error('IP address is required.');
+      return text(await lookupIp(cleaned));
     } catch (e) {
       return { ...text({ error: scrub(e && e.message) }), isError: true };
     }
