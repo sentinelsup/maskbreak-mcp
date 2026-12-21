@@ -2,29 +2,23 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.maskbreak/mcp",
   "title": "Maskbreak",
-  "description": "Public IP signals (cloud hosting, Tor exits) and Maskbreak API status for fraud checks.",
+  "description": "Read Maskbreak API service status from an MCP client.",
   "websiteUrl": "https://maskbreak.com/mcp-server",
   "repository": {
     "url": "https://github.com/sentinelsup/maskbreak-mcp",
     "source": "github"
   },
-  "version": "0.1.8",
+  "version": "0.2.0",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@sentinelsup/mcp",
-      "version": "0.1.8",
+      "version": "0.2.0",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
-        {
-          "name": "MASKBREAK_API_KEY",
-          "description": "Maskbreak API key for your plan's lookup allowance. Without it, lookups use the rate-limited keyless endpoint. The older SENTINEL_API_KEY name is still read.",
-          "isRequired": false,
-          "isSecret": true
-        },
         {
           "name": "SENTINEL_BASE_URL",
           "description": "API base URL override, for testing.",
