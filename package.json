@@ -1,17 +1,12 @@
 {
   "name": "@sentinelsup/mcp",
-  "version": "0.1.8",
+  "version": "0.2.0",
   "mcpName": "com.maskbreak/mcp",
-  "description": "MCP server for Maskbreak — look up public cloud-hosting and Tor IP signals, with limited reputation evidence and API status, from an MCP client.",
+  "description": "Read Maskbreak API service status from an MCP client.",
   "keywords": [
     "mcp",
     "model-context-protocol",
-    "fraud-detection",
-    "ip-lookup",
-    "vpn-detection",
-    "proxy-detection",
-    "bot-detection",
-    "sentinel",
+    "service-status",
     "maskbreak"
   ],
   "type": "module",
@@ -42,7 +37,7 @@
     "test": "node --test test.js"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "zod": "^4.6.7"
   }
 }
