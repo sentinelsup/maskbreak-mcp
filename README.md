@@ -28,7 +28,7 @@ With Node.js 18 or later, configure a stdio client to run the
   "mcpServers": {
     "maskbreak": {
       "command": "npx",
-      "args": ["-y", "@sentinelsup/mcp@0.2.0"]
+      "args": ["-y", "@sentinelsup/mcp@0.2.1"]
     }
   }
 }
@@ -37,7 +37,7 @@ With Node.js 18 or later, configure a stdio client to run the
 For Claude Code, run the following command.
 
 ```bash
-claude mcp add maskbreak -- npx -y @sentinelsup/mcp@0.2.0
+claude mcp add maskbreak -- npx -y @sentinelsup/mcp@0.2.1
 ```
 
 ## Failures and local checks
