@@ -22,11 +22,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sentinelsup/maskbreak-mcp.git"
+    "url": "git+https://github.com/maskbreak-labs/maskbreak-mcp.git"
   },
   "homepage": "https://maskbreak.com",
   "bugs": {
-    "url": "https://github.com/sentinelsup/maskbreak-mcp/issues"
+    "url": "https://github.com/maskbreak-labs/maskbreak-mcp/issues"
   },
   "author": "Sentinel Edge Networks LTD <support@maskbreak.com>",
   "license": "MIT",
