@@ -18,9 +18,14 @@ async function requestJson(path) {
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
     const res = await fetch(`${BASE}${path}`, {
+      redirect: 'manual',
       headers: { 'Accept': 'application/json', 'User-Agent': `maskbreak-mcp/${VERSION}` },
       signal: controller.signal
     });
+    if (res.status >= 300 && res.status < 400) {
+      controller.abort();
+      throw new Error(`Maskbreak refused HTTP ${res.status} redirect. Use the final API endpoint.`);
+    }
     let data;
     try {
       data = await res.json();

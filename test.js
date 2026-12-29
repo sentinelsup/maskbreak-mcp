@@ -87,6 +87,26 @@ test('malformed and non-object successful responses are tool errors', async t =>
     }
 });
 
+test('service_status rejects redirects without following or exposing their contents', async t => {
+    let status;
+    const seen = [];
+    const client = await fixture(t, (req, res) => {
+        seen.push(req.url);
+        if (req.url !== '/api/status') return res.end('{"status":"operational"}');
+        res.writeHead(status, { Location: '/next?untrusted-location', 'Content-Type': 'application/json' });
+        res.write('{"error":"untrusted response"}');
+        if (status !== 308) res.end();
+    });
+    for (status of [301, 302, 303, 307, 308]) {
+        const result = await client.callTool({ name: 'service_status', arguments: {} });
+        assert.equal(result.isError, true);
+        const message = JSON.parse(result.content[0].text).error;
+        assert.match(message, new RegExp('HTTP ' + status + ' redirect'));
+        assert.doesNotMatch(message, /untrusted|fixture/);
+    }
+    assert.deepEqual(seen, Array(5).fill('/api/status'));
+});
+
 test('stalled headers and bodies produce bounded tool errors', { concurrency: true, timeout: 12000 }, async t => {
     await Promise.all(['headers', 'body'].map(stage => t.test(stage, async t => {
         const client = await fixture(t, (_req, res) => {
