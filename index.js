@@ -13,6 +13,15 @@ const { version: VERSION } = JSON.parse(
 const BASE = (process.env.SENTINEL_BASE_URL || 'https://maskbreak.com').replace(/\/+$/, '');
 const TIMEOUT_MS = 5000;
 
+const STATES = new Set(['operational', 'degraded', 'down', 'unknown']);
+const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+
+function validStatus(data) {
+  if (!isObject(data) || data.error != null || !STATES.has(data.status) || !isObject(data.services)) return false;
+  const services = Object.values(data.services);
+  return services.length > 0 && services.every(item => isObject(item) && STATES.has(item.status));
+}
+
 async function requestJson(path) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
@@ -36,7 +45,7 @@ async function requestJson(path) {
     if (!res.ok) {
       throw new Error(data?.error || `HTTP ${res.status}`);
     }
-    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    if (!validStatus(data)) {
       throw new Error('Invalid JSON response from Maskbreak API');
     }
     return data;

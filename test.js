@@ -55,7 +55,7 @@ function json(res, body, status = 200) {
 }
 
 test('service_status preserves the status response without forwarding credentials', async t => {
-    const status = { status: 'operational', services: [], uptime: {} };
+    const status = { status: 'operational', services: { api: { status: 'operational' } }, uptime: {} };
     let request;
     const client = await fixture(t, (req, res) => {
         request = { url: req.url, auth: req.headers.authorization };
@@ -67,6 +67,24 @@ test('service_status preserves the status response without forwarding credential
     assert.notEqual(result.isError, true);
     assert.deepEqual(JSON.parse(result.content[0].text), status);
     assert.deepEqual(request, { url: '/api/status', auth: undefined });
+});
+
+test('service_status accepts real outages and incomplete monitoring, and refuses broken envelopes', async t => {
+    let reply;
+    const client = await fixture(t, (_req, res) => json(res, reply));
+    for (const status of ['degraded', 'unknown', 'down']) {
+        reply = { status, services: { api: { status }, monitorHeartbeat: { status: 'unknown', stale: true } } };
+        const result = await client.callTool({ name: 'service_status', arguments: {} });
+        assert.notEqual(result.isError, true);
+        assert.deepEqual(JSON.parse(result.content[0].text), reply);
+    }
+    for (const value of [{}, { error: 'unavailable' },
+        { error: 'unavailable', status: 'operational', services: { api: { status: 'operational' } } }, { status: 'bogus', services: { api: { status: 'down' } } },
+        ...[{}, [], null, { api: null }, { api: {} }, { api: { status: 'other' } }].map(services => ({ status: 'operational', services }))]) {
+        reply = value;
+        const result = await client.callTool({ name: 'service_status', arguments: {} });
+        assert.equal(result.isError, true, JSON.stringify(value));
+    }
 });
 
 test('HTTP failures are MCP tool errors', async t => {

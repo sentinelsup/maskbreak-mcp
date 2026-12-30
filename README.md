@@ -31,7 +31,7 @@ With Node.js 18 or later, configure a stdio client to run the
   "mcpServers": {
     "maskbreak": {
       "command": "npx",
-      "args": ["-y", "@sentinelsup/mcp@0.2.2"]
+      "args": ["-y", "@sentinelsup/mcp@0.2.3"]
     }
   }
 }
@@ -40,12 +40,15 @@ With Node.js 18 or later, configure a stdio client to run the
 For Claude Code, run the following command.
 
 ```bash
-claude mcp add maskbreak -- npx -y @sentinelsup/mcp@0.2.2
+claude mcp add maskbreak -- npx -y @sentinelsup/mcp@0.2.3
 ```
 
 ## Failures and local checks
 
-HTTP failures, redirects, invalid JSON and timeouts return an MCP tool result
+Since 0.2.3, the tool checks the overall status and each entry in the
+`services` object. A degraded, down or unknown service is a valid result.
+Missing services, invalid states, HTTP failures, redirects, invalid JSON
+and timeouts return an MCP tool result
 with `isError: true`. From 0.2.2, the client only asks the configured API host
 for status. Set the final base URL if you use a custom host. The five-second
 timeout covers both headers and response body.
